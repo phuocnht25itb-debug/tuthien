@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TuỳTâm — Nền Tảng Từ Thiện</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --clay: #C17B4E;
+    --clay-light: #E8A87C;
+    --clay-dark: #8A5530;
+    --cream: #FAF6F0;
+    --warm-white: #FFFDF9;
+    --charcoal: #2C2420;
+    --muted: #7A6E68;
+    --moss: #5C7A5A;
+    --moss-light: #8AAD88;
+    --gold: #D4A853;
+    --border: #E8DDD4;
+    --shadow: rgba(44,36,32,0.1);
+    --payos-blue: #0068B7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Be Vietnam Pro',sans-serif; background:var(--warm-white); color:var(--charcoal); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    background:rgba(255,253,249,0.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5%; height:68px;
+  }
+  .logo { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--clay); letter-spacing:-0.5px; }
+  .logo span { color:var(--charcoal); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:.875rem; font-weight:500; transition:color .2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--clay); }
+  .nav-actions { display:flex; gap:.6rem; align-items:center; }
+  .nav-cta { background:var(--clay); color:#fff; border:none; padding:.55rem 1.4rem; border-radius:100px; font-family:'Be Vietnam Pro',sans-serif; font-size:.875rem; font-weight:600; cursor:pointer; transition:background .2s, transform .15s; }
+  .nav-cta:hover { background:var(--clay-dark); transform:translateY(-1px); }
+  .nav-login-btn { background:transparent; color:var(--charcoal); border:1.5px solid var(--border); padding:.5rem 1.1rem; border-radius:100px; font-family:'Be Vietnam Pro',sans-serif; font-size:.875rem; font-weight:600; cursor:pointer; transition:all .2s; }
+  .nav-login-btn:hover { border-color:var(--clay); color:var(--clay); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:24px; height:2px; background:var(--charcoal); border-radius:2px; }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; padding:68px 5% 0;
+    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4rem;
+    background:var(--cream); position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; right:-10%; top:-10%;
+    width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, rgba(193,123,78,.12) 0%, transparent 70%);
+  }
+  .hero-tag { display:inline-flex; align-items:center; gap:.5rem; background:#fff; border:1px solid var(--border); padding:.35rem .9rem; border-radius:100px; font-size:.8rem; color:var(--moss); font-weight:600; letter-spacing:.05em; margin-bottom:1.5rem; }
+  .hero-tag::before { content:'●'; font-size:.5rem; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,5vw,4rem); line-height:1.1; color:var(--charcoal); margin-bottom:1.5rem; }
+  .hero h1 em { color:var(--clay); font-style:italic; }
+  .hero p { color:var(--muted); font-size:1.05rem; line-height:1.75; max-width:480px; margin-bottom:2.5rem; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { background:var(--clay); color:#fff; padding:.75rem 1.8rem; border-radius:100px; font-weight:600; font-size:.9rem; border:none; cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--clay-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(193,123,78,.3); }
+  .btn-outline { background:transparent; color:var(--charcoal); padding:.75rem 1.8rem; border-radius:100px; font-weight:600; font-size:.9rem; border:2px solid var(--border); cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block; }
+  .btn-outline:hover { border-color:var(--clay); color:var(--clay); }
+  .hero-stats { display:flex; gap:2.5rem; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border); }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2rem; color:var(--charcoal); font-weight:700; }
+  .stat-lbl { font-size:.8rem; color:var(--muted); margin-top:.2rem; }
+  .hero-visual { position:relative; }
+  .hero-card { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 20px 60px var(--shadow); position:relative; }
+  .hero-card-img { width:100%; height:280px; object-fit:cover; display:block; }
+  .hero-card-body { padding:1.5rem; }
+  .progress-wrap { margin:1rem 0; }
+  .progress-bar { height:8px; background:var(--border); border-radius:100px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--clay),var(--gold)); border-radius:100px; width:68%; }
+  .progress-meta { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-top:.4rem; }
+  .floating-badge { position:absolute; top:1.5rem; right:1.5rem; background:#fff; border-radius:12px; padding:.7rem 1rem; box-shadow:0 4px 20px var(--shadow); font-size:.8rem; font-weight:600; color:var(--moss); display:flex; align-items:center; gap:.4rem; }
+
+  section { padding:5rem 5%; }
+  .section-tag { display:inline-block; background:rgba(193,123,78,.1); color:var(--clay); font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.3rem .8rem; border-radius:4px; margin-bottom:1rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); color:var(--charcoal); margin-bottom:.75rem; }
+  .section-sub { color:var(--muted); font-size:1rem; line-height:1.7; max-width:560px; }
+  .section-header { margin-bottom:3rem; }
+  .section-header-row { display:flex; justify-content:space-between; align-items:flex-end; }
+
+  /* CAMPAIGNS */
+  #campaigns { background:var(--cream); }
+  .campaign-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+  .campaign-card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 12px var(--shadow); transition:transform .25s, box-shadow .25s; cursor:pointer; }
+  .campaign-card:hover { transform:translateY(-6px); box-shadow:0 12px 36px var(--shadow); }
+  .camp-img { height:200px; width:100%; object-fit:cover; display:block; }
+  .camp-body { padding:1.25rem; }
+  .camp-cat { font-size:.75rem; font-weight:700; color:var(--clay); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.4rem; }
+  .camp-title { font-weight:600; font-size:1rem; color:var(--charcoal); margin-bottom:.5rem; line-height:1.4; }
+  .camp-desc { font-size:.85rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; }
+  .camp-progress { margin-bottom:.75rem; }
+  .camp-bar { height:6px; background:var(--border); border-radius:100px; overflow:hidden; }
+  .camp-fill { height:100%; border-radius:100px; }
+  .fill-moss { background:var(--moss); width:45%; }
+  .fill-clay { background:var(--clay); width:72%; }
+  .fill-gold { background:var(--gold); width:30%; }
+  .fill-blue { background:#5A82B5; width:88%; }
+  .camp-meta { display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); margin-top:.3rem; }
+  .camp-footer { display:flex; justify-content:space-between; align-items:center; }
+  .raised { font-size:.85rem; font-weight:600; color:var(--charcoal); }
+  .raised span { color:var(--clay); }
+  .donate-btn { background:var(--cream); color:var(--clay); border:1.5px solid var(--clay); padding:.4rem .9rem; border-radius:100px; font-size:.8rem; font-weight:600; cursor:pointer; transition:all .2s; }
+  .donate-btn:hover { background:var(--clay); color:#fff; }
+
+  /* IMPACT */
+  #impact { background:#fff; }
+  .impact-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+  .impact-card { text-align:center; padding:2rem 1rem; background:var(--cream); border-radius:16px; }
+  .impact-icon { font-size:2.5rem; margin-bottom:1rem; }
+  .impact-num { font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--clay); font-weight:700; }
+  .impact-lbl { font-size:.85rem; color:var(--muted); margin-top:.4rem; }
+
+  /* DONATE */
+  #donate { background:var(--clay); color:#fff; }
+  #donate .section-title { color:#fff; }
+  #donate .section-sub { color:rgba(255,255,255,.75); }
+  .donate-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .donate-form { background:rgba(255,255,255,.1); backdrop-filter:blur(10px); border-radius:20px; padding:2.5rem; border:1px solid rgba(255,255,255,.2); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:.4rem; }
+  .form-group label { font-size:.82rem; font-weight:600; color:rgba(255,255,255,.9); }
+  .form-group input, .form-group select { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:.7rem 1rem; color:#fff; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; outline:none; transition:border .2s; }
+  .form-group input::placeholder { color:rgba(255,255,255,.5); }
+  .form-group input:focus, .form-group select:focus { border-color:rgba(255,255,255,.6); background:rgba(255,255,255,.2); }
+  .form-group select option { background:var(--clay-dark); color:#fff; }
+  .amount-chips { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .chip { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); color:#fff; padding:.4rem .9rem; border-radius:100px; font-size:.82rem; cursor:pointer; transition:all .2s; }
+  .chip:hover, .chip.active { background:#fff; color:var(--clay); border-color:#fff; }
+  .btn-donate { width:100%; background:#fff; color:var(--clay); border:none; padding:.9rem; border-radius:12px; font-family:'Be Vietnam Pro',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:all .2s; margin-top:.5rem; }
+  .btn-donate:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.2); }
+  .donate-perks { display:flex; flex-direction:column; gap:1.5rem; }
+  .perk { display:flex; gap:1rem; align-items:flex-start; }
+  .perk-icon { width:48px; height:48px; background:rgba(255,255,255,.15); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+  .perk-text h4 { font-weight:600; margin-bottom:.3rem; }
+  .perk-text p { font-size:.85rem; color:rgba(255,255,255,.75); line-height:1.6; }
+
+  /* DASHBOARD */
+  #dashboard { background:var(--cream); }
+  .dash-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:2rem; }
+  .dash-kpi { background:#fff; border-radius:16px; padding:1.5rem; display:flex; align-items:center; gap:1.2rem; box-shadow:0 2px 8px var(--shadow); }
+  .kpi-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+  .kpi-clay { background:rgba(193,123,78,.12); }
+  .kpi-moss { background:rgba(92,122,90,.12); }
+  .kpi-gold { background:rgba(212,168,83,.12); }
+  .kpi-val { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--charcoal); line-height:1; }
+  .kpi-lbl { font-size:.8rem; color:var(--muted); margin-top:.3rem; }
+  .kpi-trend { font-size:.75rem; margin-top:.2rem; font-weight:600; }
+  .trend-up { color:var(--moss); }
+  .trend-dn { color:#C97878; }
+  .dash-table-wrap { background:#fff; border-radius:16px; padding:1.5rem; box-shadow:0 2px 8px var(--shadow); overflow-x:auto; }
+  .dash-table-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
+  .dash-table-hdr h3 { font-family:'Playfair Display',serif; font-size:1.2rem; }
+  table { width:100%; border-collapse:collapse; font-size:.875rem; }
+  th { text-align:left; padding:.75rem 1rem; font-size:.75rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; background:var(--cream); }
+  td { padding:.85rem 1rem; border-bottom:1px solid var(--border); color:var(--charcoal); }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:var(--cream); }
+  .badge { display:inline-block; padding:.2rem .65rem; border-radius:100px; font-size:.72rem; font-weight:700; }
+  .badge-success { background:rgba(92,122,90,.12); color:var(--moss); }
+  .badge-warn { background:rgba(212,168,83,.12); color:#A0782A; }
+  .badge-info { background:rgba(90,130,181,.12); color:#4A72A5; }
+
+  /* NEWS */
+  #news { background:#fff; }
+  .news-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1.5rem; }
+  .news-main { background:var(--cream); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .25s, box-shadow .25s; }
+  .news-main:hover { transform:translateY(-4px); box-shadow:0 12px 36px var(--shadow); }
+  .news-main-img { width:100%; height:260px; object-fit:cover; display:block; }
+  .news-main-body { padding:1.5rem; }
+  .news-card { background:var(--cream); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .25s, box-shadow .25s; }
+  .news-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px var(--shadow); }
+  .news-card-img { width:100%; height:150px; object-fit:cover; display:block; }
+  .news-card-body { padding:1rem; }
+  .news-date { font-size:.75rem; color:var(--muted); margin-bottom:.4rem; }
+  .news-ttl { font-weight:600; font-size:.9rem; color:var(--charcoal); line-height:1.4; }
+  .news-read-more { color:var(--clay); font-weight:600; font-size:.875rem; text-decoration:none; display:inline-block; margin-top:1rem; }
+
+  /* CONTACT */
+  #contact { background:var(--cream); }
+  .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+  .contact-info-cards { display:flex; flex-direction:column; gap:1rem; }
+  .contact-card { background:#fff; border-radius:16px; padding:1.4rem; display:flex; align-items:center; gap:1.1rem; box-shadow:0 2px 12px var(--shadow); transition:transform .2s, box-shadow .2s; text-decoration:none; color:inherit; cursor:pointer; }
+  .contact-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px var(--shadow); }
+  .contact-card-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+  .icon-mail { background:rgba(193,123,78,.12); }
+  .icon-zalo { background:rgba(0,104,183,.1); }
+  .icon-hours { background:rgba(92,122,90,.12); }
+  .icon-addr { background:rgba(212,168,83,.12); }
+  .contact-card-info h4 { font-weight:700; font-size:.9rem; color:var(--charcoal); margin-bottom:.2rem; }
+  .contact-card-info p { font-size:.82rem; color:var(--muted); line-height:1.5; }
+  .contact-card-info a { color:var(--clay); font-weight:600; text-decoration:none; font-size:.88rem; }
+  .zalo-badge { display:inline-flex; align-items:center; gap:.3rem; background:#0068B7; color:#fff; padding:.2rem .6rem; border-radius:5px; font-size:.72rem; font-weight:700; vertical-align:middle; margin-left:.4rem; }
+  .contact-form-box { background:#fff; border-radius:16px; padding:2rem; box-shadow:0 2px 12px var(--shadow); }
+  .contact-form-box h3 { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:1.5rem; }
+  .cfg { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+  .cfg label { font-size:.82rem; font-weight:600; color:var(--charcoal); }
+  .cfg input, .cfg textarea, .cfg select { background:var(--cream); border:1.5px solid var(--border); border-radius:10px; padding:.7rem 1rem; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; outline:none; transition:border .2s; color:var(--charcoal); resize:vertical; }
+  .cfg input:focus, .cfg textarea:focus, .cfg select:focus { border-color:var(--clay); }
+  .btn-contact { background:var(--clay); color:#fff; border:none; padding:.8rem 2rem; border-radius:12px; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .2s; }
+  .btn-contact:hover { background:var(--clay-dark); transform:translateY(-2px); }
+
+  footer { background:var(--charcoal); color:#fff; padding:3rem 5% 2rem; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+  .footer-brand .logo { color:var(--clay-light); }
+  .footer-brand p { color:rgba(255,255,255,.5); font-size:.875rem; line-height:1.7; margin-top:1rem; max-width:260px; }
+  .footer-col h4 { font-size:.85rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:1rem; }
+  .footer-col a { display:block; color:rgba(255,255,255,.7); text-decoration:none; font-size:.875rem; margin-bottom:.5rem; transition:color .2s; }
+  .footer-col a:hover { color:var(--clay-light); }
+  .footer-bottom { display:flex; justify-content:space-between; padding-top:2rem; border-top:1px solid rgba(255,255,255,.1); font-size:.8rem; color:rgba(255,255,255,.4); }
+
+  /* MODAL BASE */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(44,36,32,.65); backdrop-filter:blur(4px); z-index:200; align-items:center; justify-content:center; padding:1rem; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:#fff; border-radius:20px; width:100%; max-width:500px; padding:2.5rem; position:relative; animation:slideUp .3s ease; max-height:92vh; overflow-y:auto; }
+  @keyframes slideUp { from { transform:translateY(40px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  .modal-close { position:absolute; top:1rem; right:1.2rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted); z-index:1; }
+  .modal h2 { font-family:'Playfair Display',serif; margin-bottom:.5rem; }
+  .modal-form .form-group { margin-bottom:1rem; }
+  .modal-form .form-group label { color:var(--charcoal); font-size:.85rem; font-weight:600; display:block; margin-bottom:.4rem; }
+  .modal-form input, .modal-form select { background:var(--cream); border:1.5px solid var(--border); border-radius:10px; padding:.7rem 1rem; width:100%; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; outline:none; transition:border .2s; color:var(--charcoal); }
+  .modal-form input:focus, .modal-form select:focus { border-color:var(--clay); }
+  .modal-btn { width:100%; background:var(--clay); color:#fff; border:none; padding:.85rem; border-radius:12px; font-family:'Be Vietnam Pro',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:background .2s; margin-top:.5rem; }
+  .modal-btn:hover { background:var(--clay-dark); }
+
+  /* AUTH */
+  .auth-tabs { display:flex; border-bottom:2px solid var(--border); margin-bottom:1.5rem; }
+  .auth-tab { flex:1; text-align:center; padding:.75rem; font-size:.9rem; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all .2s; }
+  .auth-tab.active { color:var(--clay); border-bottom-color:var(--clay); }
+  .auth-pane { display:none; }
+  .auth-pane.active { display:block; }
+  .auth-divider { display:flex; align-items:center; gap:1rem; margin:1.2rem 0; color:var(--muted); font-size:.82rem; }
+  .auth-divider::before, .auth-divider::after { content:''; flex:1; height:1px; background:var(--border); }
+  .social-login { display:flex; gap:.75rem; }
+  .social-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:.5rem; background:var(--cream); border:1.5px solid var(--border); border-radius:10px; padding:.65rem; font-size:.85rem; font-weight:600; cursor:pointer; transition:all .2s; color:var(--charcoal); font-family:'Be Vietnam Pro',sans-serif; }
+  .social-btn:hover { border-color:var(--clay); background:#fff; }
+  .forgot-link { font-size:.78rem; color:var(--clay); text-decoration:none; float:right; }
+  .auth-footer-txt { text-align:center; font-size:.82rem; color:var(--muted); margin-top:1rem; }
+  .auth-footer-txt a { color:var(--clay); font-weight:600; cursor:pointer; text-decoration:none; }
+  .fg { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+  .fg label { font-size:.82rem; font-weight:600; color:var(--charcoal); }
+  .fg input { background:var(--cream); border:1.5px solid var(--border); border-radius:10px; padding:.7rem 1rem; width:100%; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; outline:none; transition:border .2s; color:var(--charcoal); }
+  .fg input:focus { border-color:var(--clay); background:#fff; }
+  .input-icon-wrap { position:relative; }
+  .input-icon-wrap input { padding-right:2.8rem; }
+  .input-icon { position:absolute; right:.9rem; top:50%; transform:translateY(-50%); cursor:pointer; color:var(--muted); font-size:1rem; user-select:none; }
+  .auth-agree { display:flex; align-items:flex-start; gap:.6rem; font-size:.8rem; color:var(--muted); margin-bottom:1rem; }
+  .auth-agree input[type=checkbox] { margin-top:3px; accent-color:var(--clay); flex-shrink:0; }
+  .auth-agree a { color:var(--clay); text-decoration:none; }
+
+  /* ── PAYOS QR MODAL ── */
+  .qr-modal { max-width:460px; text-align:center; }
+  .qr-steps { display:flex; justify-content:center; gap:.5rem; margin:.75rem 0 1rem; }
+  .qr-step { display:flex; align-items:center; gap:.3rem; font-size:.75rem; font-weight:600; color:var(--muted); }
+  .qr-step.active { color:var(--clay); }
+  .qr-step-num { width:20px; height:20px; border-radius:50%; background:var(--border); display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; }
+  .qr-step.active .qr-step-num { background:var(--clay); color:#fff; }
+  .qr-step-line { width:30px; height:1px; background:var(--border); }
+  .qr-container { background:linear-gradient(135deg,var(--cream),#fff); border:2px solid var(--border); border-radius:20px; padding:1.5rem; margin:1rem 0; display:flex; flex-direction:column; align-items:center; gap:.9rem; }
+  .payos-header { display:flex; align-items:center; justify-content:center; gap:.5rem; padding:.5rem 1rem; background:#EEF5FF; border-radius:8px; width:100%; }
+  .payos-header img { height:22px; }
+  .payos-header span { font-size:.78rem; color:var(--payos-blue); font-weight:700; }
+  .qr-image-wrap { width:220px; height:220px; border-radius:16px; overflow:hidden; box-shadow:0 4px 20px var(--shadow); background:#fff; display:flex; align-items:center; justify-content:center; border:3px solid var(--clay); position:relative; }
+  .qr-image-wrap img { width:100%; height:100%; object-fit:contain; }
+  .qr-loading { position:absolute; inset:0; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; font-size:.8rem; color:var(--muted); }
+  .qr-spinner { width:30px; height:30px; border:3px solid var(--border); border-top-color:var(--clay); border-radius:50%; animation:spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .qr-bank-info { width:100%; background:#fff; border-radius:12px; padding:.9rem 1rem; border:1px solid var(--border); text-align:left; }
+  .qr-bank-row { display:flex; justify-content:space-between; align-items:center; padding:.35rem 0; border-bottom:1px solid var(--border); font-size:.82rem; }
+  .qr-bank-row:last-child { border-bottom:none; }
+  .qr-bank-row span:first-child { color:var(--muted); }
+  .qr-bank-row span:last-child { font-weight:700; color:var(--charcoal); }
+  .copy-btn { background:none; border:1px solid var(--border); border-radius:6px; padding:.1rem .4rem; font-size:.68rem; cursor:pointer; color:var(--clay); font-weight:600; margin-left:.4rem; transition:all .2s; }
+  .copy-btn:hover { background:var(--clay); color:#fff; border-color:var(--clay); }
+  .qr-amount-badge { background:var(--clay); color:#fff; padding:.45rem 1.6rem; border-radius:100px; font-weight:700; font-size:1.1rem; }
+  .qr-note { font-size:.78rem; color:var(--muted); line-height:1.6; }
+  .qr-note strong { color:var(--clay); }
+  .qr-timer { background:rgba(193,123,78,.08); border:1px solid rgba(193,123,78,.2); border-radius:8px; padding:.4rem .8rem; font-size:.78rem; color:var(--clay); font-weight:600; display:flex; align-items:center; gap:.4rem; }
+  .qr-actions { display:flex; gap:.75rem; }
+  .qr-btn-primary { flex:1; background:var(--clay); color:#fff; border:none; padding:.75rem; border-radius:12px; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .2s; }
+  .qr-btn-primary:hover { background:var(--clay-dark); }
+  .qr-btn-secondary { flex:1; background:var(--cream); color:var(--charcoal); border:1.5px solid var(--border); padding:.75rem; border-radius:12px; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; transition:all .2s; }
+  .qr-btn-secondary:hover { border-color:var(--clay); color:var(--clay); }
+  .payos-badge { display:flex; align-items:center; gap:.5rem; justify-content:center; margin-top:.75rem; font-size:.76rem; color:var(--muted); }
+  .payos-badge a { color:var(--payos-blue); font-weight:700; text-decoration:none; }
+  .payos-badge a:hover { text-decoration:underline; }
+  .secure-icons { display:flex; align-items:center; gap:.75rem; justify-content:center; flex-wrap:wrap; font-size:.72rem; color:var(--muted); margin-top:.4rem; }
+  .secure-icon { display:flex; align-items:center; gap:.2rem; }
+
+  /* ── PAYOS CONFIG MODAL ── */
+  .payos-config-modal { max-width:520px; }
+  .payos-config-header { background:linear-gradient(135deg,#EEF5FF,#fff); border:1px solid #C8E0F4; border-radius:12px; padding:1rem 1.2rem; margin-bottom:1.5rem; }
+  .payos-config-header h4 { color:var(--payos-blue); font-size:.9rem; margin-bottom:.3rem; display:flex; align-items:center; gap:.5rem; }
+  .payos-config-header p { font-size:.78rem; color:var(--muted); line-height:1.5; }
+  .payos-config-header a { color:var(--payos-blue); }
+  .config-section { background:var(--cream); border-radius:12px; padding:1rem 1.2rem; margin-bottom:1rem; }
+  .config-section-title { font-size:.8rem; font-weight:700; color:var(--charcoal); margin-bottom:.75rem; display:flex; align-items:center; gap:.4rem; text-transform:uppercase; letter-spacing:.06em; }
+  .cfg-row { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .input-group { display:flex; flex-direction:column; gap:.3rem; margin-bottom:.75rem; }
+  .input-group label { font-size:.78rem; font-weight:600; color:var(--charcoal); }
+  .input-group input, .input-group select { background:#fff; border:1.5px solid var(--border); border-radius:8px; padding:.6rem .9rem; width:100%; font-family:'Be Vietnam Pro',sans-serif; font-size:.85rem; outline:none; transition:border .2s; color:var(--charcoal); }
+  .input-group input:focus, .input-group select:focus { border-color:var(--payos-blue); }
+  .input-group input[type=password] { letter-spacing:.1em; }
+  .config-note { font-size:.75rem; color:var(--muted); display:flex; align-items:flex-start; gap:.4rem; line-height:1.5; margin-top:.25rem; }
+  .test-mode-toggle { display:flex; align-items:center; gap:.6rem; font-size:.82rem; font-weight:600; }
+  .toggle-wrap { position:relative; width:38px; height:20px; }
+  .toggle-wrap input { opacity:0; width:0; height:0; }
+  .toggle-slider { position:absolute; cursor:pointer; inset:0; background:var(--border); border-radius:100px; transition:.3s; }
+  .toggle-slider:before { content:''; position:absolute; height:14px; width:14px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.3s; }
+  .toggle-wrap input:checked+.toggle-slider { background:var(--moss); }
+  .toggle-wrap input:checked+.toggle-slider:before { transform:translateX(18px); }
+  .btn-save-config { width:100%; background:var(--payos-blue); color:#fff; border:none; padding:.8rem; border-radius:12px; font-family:'Be Vietnam Pro',sans-serif; font-size:.9rem; font-weight:700; cursor:pointer; transition:background .2s; }
+  .btn-save-config:hover { background:#005599; }
+  .config-status { display:flex; align-items:center; gap:.5rem; font-size:.8rem; padding:.5rem .8rem; border-radius:8px; margin-top:.75rem; }
+  .config-status.ok { background:rgba(92,122,90,.1); color:var(--moss); }
+  .config-status.warn { background:rgba(212,168,83,.1); color:#8A620A; }
+
+  /* ── NEWS STORY MODAL ── */
+  .story-modal { max-width:680px; text-align:left; }
+  .story-cover { width:calc(100% + 5rem); margin:-2.5rem -2.5rem 1.5rem; height:260px; object-fit:cover; border-radius:20px 20px 0 0; display:block; }
+  .story-meta { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .story-cat { font-size:.72rem; font-weight:700; color:var(--clay); letter-spacing:.08em; text-transform:uppercase; background:rgba(193,123,78,.1); padding:.2rem .6rem; border-radius:4px; }
+  .story-date { font-size:.78rem; color:var(--muted); }
+  .story-author { font-size:.78rem; color:var(--muted); display:flex; align-items:center; gap:.3rem; }
+  .story-h1 { font-family:'Playfair Display',serif; font-size:1.6rem; line-height:1.3; margin-bottom:.75rem; color:var(--charcoal); }
+  .story-lead { font-size:1rem; color:var(--charcoal); line-height:1.75; font-weight:500; margin-bottom:1.5rem; border-left:3px solid var(--clay); padding-left:1rem; }
+  .story-body { font-size:.9rem; color:var(--charcoal); line-height:1.8; }
+  .story-body p { margin-bottom:1rem; }
+  .story-body h3 { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--charcoal); margin:1.25rem 0 .5rem; }
+  .story-quote { background:var(--cream); border-left:4px solid var(--clay); border-radius:0 12px 12px 0; padding:1rem 1.2rem; margin:1rem 0; font-style:italic; color:var(--charcoal); font-size:.9rem; }
+  .story-quote cite { display:block; font-style:normal; font-size:.8rem; color:var(--clay); font-weight:600; margin-top:.4rem; }
+  .story-footer { display:flex; align-items:center; justify-content:space-between; margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid var(--border); flex-wrap:wrap; gap:.75rem; }
+  .story-share { display:flex; gap:.5rem; align-items:center; font-size:.82rem; color:var(--muted); }
+  .share-btn { background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:.35rem .7rem; font-size:.78rem; cursor:pointer; transition:all .2s; font-family:'Be Vietnam Pro',sans-serif; }
+  .share-btn:hover { border-color:var(--clay); color:var(--clay); }
+  .story-donate-cta { background:var(--clay); color:#fff; border:none; padding:.6rem 1.4rem; border-radius:100px; font-family:'Be Vietnam Pro',sans-serif; font-size:.85rem; font-weight:700; cursor:pointer; transition:background .2s; }
+  .story-donate-cta:hover { background:var(--clay-dark); }
+
+  .toast { position:fixed; bottom:2rem; right:2rem; background:var(--charcoal); color:#fff; padding:1rem 1.5rem; border-radius:12px; font-size:.875rem; z-index:300; transform:translateY(100px); opacity:0; transition:all .4s; display:flex; align-items:center; gap:.7rem; max-width:320px; }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast-icon { font-size:1.2rem; flex-shrink:0; }
+
+  .tabs { display:flex; gap:.5rem; border-bottom:2px solid var(--border); margin-bottom:2rem; }
+  .tab { padding:.65rem 1.2rem; font-size:.875rem; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all .2s; }
+  .tab.active { color:var(--clay); border-bottom-color:var(--clay); }
+
+  .user-avatar { width:36px; height:36px; border-radius:50%; background:var(--clay); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:700; cursor:pointer; border:2px solid var(--clay-light); transition:transform .2s; }
+  .user-avatar:hover { transform:scale(1.05); }
+  .user-menu { position:absolute; top:72px; right:5%; background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 8px 30px var(--shadow); padding:.5rem; min-width:190px; display:none; z-index:150; }
+  .user-menu.open { display:block; }
+  .user-menu-item { padding:.7rem 1rem; border-radius:8px; font-size:.875rem; cursor:pointer; transition:background .15s; color:var(--charcoal); display:flex; align-items:center; gap:.6rem; }
+  .user-menu-item:hover { background:var(--cream); }
+  .user-menu-item.danger { color:#C97878; }
+  .user-menu-sep { height:1px; background:var(--border); margin:.3rem 0; }
+  .user-menu-item.payos-item { color:var(--payos-blue); }
+
+  .fade-in { opacity:0; transform:translateY(30px); transition:all .6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+  .scroll-top { position:fixed; bottom:2rem; left:2rem; width:44px; height:44px; background:var(--clay); color:#fff; border:none; border-radius:50%; font-size:1.2rem; cursor:pointer; opacity:0; transition:opacity .3s, transform .2s; z-index:99; }
+  .scroll-top.visible { opacity:1; }
+  .scroll-top:hover { transform:scale(1.1); }
+
+  @media(max-width:900px) {
+    .hero { grid-template-columns:1fr; padding-top:100px; }
+    .hero-visual { display:none; }
+    .impact-grid { grid-template-columns:repeat(2,1fr); }
+    .donate-layout { grid-template-columns:1fr; }
+    .dash-grid { grid-template-columns:1fr 1fr; }
+    .news-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .footer-brand { grid-column:1/-1; }
+    .contact-layout { grid-template-columns:1fr; }
+  }
+  @media(max-width:600px) {
+    nav .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .impact-grid { grid-template-columns:1fr 1fr; }
+    .dash-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .hero-stats { gap:1.5rem; }
+    .footer-grid { grid-template-columns:1fr; }
+    .nav-login-btn { padding:.45rem .8rem; font-size:.78rem; }
+    .nav-cta { padding:.5rem 1rem; font-size:.78rem; }
+    .cfg-row { grid-template-columns:1fr; }
+    .story-cover { width:calc(100% + 3rem); margin:-2.5rem -1.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tuỳ<span>Tâm</span></div>
+  <ul class="nav-links">
+    <li><a href="#campaigns" class="active">Chiến dịch</a></li>
+    <li><a href="#impact">Tác động</a></li>
+    <li><a href="#donate">Quyên góp</a></li>
+    <li><a href="#dashboard">Quản lý</a></li>
+    <li><a href="#news">Tin tức</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+  <div class="nav-actions" id="nav-actions">
+    <button class="nav-login-btn" onclick="openModal('auth-modal')">Đăng nhập</button>
+    <button class="nav-cta" onclick="openModal('donate-modal')">Quyên góp ngay</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="user-menu" id="user-menu">
+  <div class="user-menu-item">👤 Tài khoản của tôi</div>
+  <div class="user-menu-item">💰 Lịch sử quyên góp</div>
+  <div class="user-menu-item">🔔 Thông báo</div>
+  <div class="user-menu-item payos-item" onclick="openPayosConfig()">⚙️ Cấu hình PayOS</div>
+  <div class="user-menu-sep"></div>
+  <div class="user-menu-item danger" onclick="logout()">🚪 Đăng xuất</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-tag">🌱 Nền tảng từ thiện uy tín #n Việt Nam</div>
+    <h1>Mỗi đóng góp<br>là một <em>ngọn lửa</em><br>hy vọng</h1>
+    <p>Kết nối hàng nghìn nhà hảo tâm với những hoàn cảnh khó khăn. Minh bạch, tin cậy, và hiệu quả — đó là cam kết của chúng tôi.</p>
+    <div class="hero-btns">
+      <a href="#campaigns" class="btn-primary">Xem chiến dịch</a>
+      <a href="#donate" class="btn-outline">Tìm hiểu thêm</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" data-count="12400">0</div><div class="stat-lbl">Nhà hảo tâm</div></div>
+      <div><div class="stat-num" data-count="48">0</div><div class="stat-lbl">Chiến dịch đang chạy</div></div>
+      <div><div class="stat-num" data-count="3200">0</div><div class="stat-lbl">Triệu đồng đã trao</div></div>
+    </div>
+  </div>
+  <div class="hero-visual fade-in">
+    <div class="hero-card">
+      <img class="hero-card-img" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Trẻ em học tập" loading="lazy">
+      <div class="hero-card-body">
+        <div class="camp-cat">Giáo dục</div>
+        <div class="camp-title">Xây trường cho trẻ em vùng cao Hà Giang</div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <div class="progress-meta"><span>Đã quyên góp: <b>68%</b></span><span>Còn lại: 32%</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:.85rem;font-weight:700;color:var(--charcoal)">136,500,000 <span style="color:var(--clay)">đ</span></div><div style="font-size:.75rem;color:var(--muted)">mục tiêu: 200,000,000 đ</div></div>
+          <button class="donate-btn" onclick="openQR('Xây trường Hà Giang',136500)">Ủng hộ</button>
+        </div>
+      </div>
+    </div>
+    <div class="floating-badge">✅ Đã xác minh</div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+  <div class="section-header-row fade-in">
+    <div>
+      <span class="section-tag">Chiến dịch</span>
+      <h2 class="section-title">Đang cần sự giúp đỡ của bạn</h2>
+      <p class="section-sub">Mỗi chiến dịch đều được kiểm duyệt kỹ lưỡng. 100% số tiền đến đúng người cần.</p>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="tab active" onclick="filterCamp(this,'all')">Tất cả</button>
+      <button class="tab" onclick="filterCamp(this,'edu')">Giáo dục</button>
+      <button class="tab" onclick="filterCamp(this,'health')">Y tế</button>
+      <button class="tab" onclick="filterCamp(this,'disaster')">Thiên tai</button>
+    </div>
+  </div>
+  <div class="campaign-grid" id="camp-grid">
+    <div class="campaign-card fade-in" data-cat="edu">
+      <img class="camp-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80" alt="Học sinh nghèo" loading="lazy">
+      <div class="camp-body">
+        <div class="camp-cat">Giáo dục</div>
+        <div class="camp-title">Học bổng cho 50 em học sinh nghèo vượt khó</div>
+        <div class="camp-desc">Hỗ trợ học bổng toàn phần cho những em học sinh có hoàn cảnh khó khăn nhưng học giỏi.</div>
+        <div class="camp-progress"><div class="camp-bar"><div class="camp-fill fill-moss"></div></div><div class="camp-meta"><span>45% đạt được</span><span>22 ngày còn lại</span></div></div>
+        <div class="camp-footer"><div class="raised"><span>45,000,000</span> / 100,000,000 đ</div><button class="donate-btn" onclick="openQR('Học bổng vượt khó',100000)">Ủng hộ</button></div>
+      </div>
+    </div>
+    <div class="campaign-card fade-in" data-cat="health">
+      <img class="camp-img" src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=80" alt="Y tế trẻ em" loading="lazy">
+      <div class="camp-body">
+        <div class="camp-cat">Y tế</div>
+        <div class="camp-title">Phẫu thuật tim cho 10 trẻ em nghèo bẩm sinh</div>
+        <div class="camp-desc">Những đứa trẻ mắc bệnh tim bẩm sinh cần phẫu thuật gấp. Chi phí mỗi ca là 25 triệu đồng.</div>
+        <div class="camp-progress"><div class="camp-bar"><div class="camp-fill fill-clay" style="width:72%"></div></div><div class="camp-meta"><span>72% đạt được</span><span>8 ngày còn lại</span></div></div>
+        <div class="camp-footer"><div class="raised"><span>180,000,000</span> / 250,000,000 đ</div><button class="donate-btn" onclick="openQR('Phẫu thuật tim trẻ em',100000)">Ủng hộ</button></div>
+      </div>
+    </div>
+    <div class="campaign-card fade-in" data-cat="edu">
+      <img class="camp-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&q=80" alt="Sách giáo khoa" loading="lazy">
+      <div class="camp-body">
+        <div class="camp-cat">Giáo dục</div>
+        <div class="camp-title">Tủ sách cho 30 trường tiểu học vùng sâu</div>
+        <div class="camp-desc">Mang sách giáo khoa và truyện thiếu nhi đến các trường chưa có thư viện tại vùng sâu.</div>
+        <div class="camp-progress"><div class="camp-bar"><div class="camp-fill fill-gold"></div></div><div class="camp-meta"><span>30% đạt được</span><span>40 ngày còn lại</span></div></div>
+        <div class="camp-footer"><div class="raised"><span>18,020,000</span> / 60,000,000 đ</div><button class="donate-btn" onclick="openQR('Tủ sách vùng sâu',100000)">Ủng hộ</button></div>
+      </div>
+    </div>
+    <div class="campaign-card fade-in" data-cat="disaster">
+      <img class="camp-img" src="https://bcp.cdnchinhphu.vn/thumb_w/777/334894974524682240/2025/11/20/ngaplut-17636303438141244618489.jpg" alt="Lũ lụt miền Trung" loading="lazy">
+      <div class="camp-body">
+        <div class="camp-cat">Thiên tai</div>
+        <div class="camp-title">Hỗ trợ khẩn cấp lũ lụt miền Trung 2025</div>
+        <div class="camp-desc">Cung cấp lương thực, nước sạch và nhà tạm cho hàng nghìn hộ dân bị lũ cuốn mất nhà.</div>
+        <div class="camp-progress"><div class="camp-bar"><div class="camp-fill fill-blue"></div></div><div class="camp-meta"><span>84,4% đạt được</span><span>Khẩn cấp</span></div></div>
+        <div class="camp-footer"><div class="raised"><span>8,440,000,000</span> / 10,000,000,000 đ</div><button class="donate-btn" onclick="openQR('Lũ lụt miền Trung',100000)">Ủng hộ</button></div>
+      </div>
+    </div>
+    <div class="campaign-card fade-in" data-cat="health">
+      <img class="camp-img" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&q=80" alt="Người cao tuổi" loading="lazy">
+      <div class="camp-body">
+        <div class="camp-cat">Y tế</div>
+        <div class="camp-title">Thuốc miễn phí cho người cao tuổi cô đơn</div>
+        <div class="camp-desc">Cung cấp thuốc điều trị huyết áp, tiểu đường cho 200 người già sống một mình, không có lương hưu.</div>
+        <div class="camp-progress"><div class="camp-bar"><div class="camp-fill fill-moss" style="width:55%"></div></div><div class="camp-meta"><span>55% đạt được</span><span>15 ngày còn lại</span></div></div>
+        <div class="camp-footer"><div class="raised"><span>27,500,000</span> / 50,000,000 đ</div><button class="donate-btn" onclick="openQR('Thuốc người cao tuổi',100000)">Ủng hộ</button></div>
+      </div>
+    </div>
+    <div class="campaign-card fade-in" data-cat="disaster">
+      <img class="camp-img" src="https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2025/1/20/fca0cd1b7f2f4e999bd3b1d30566f2c0" alt="Nhà tình thương" loading="lazy">
+      <div class="camp-body">
+        <div class="camp-cat">Nhà ở</div>
+        <div class="camp-title">Xây nhà "Đại đoàn kết" cho 20 hộ nghèo</div>
+        <div class="camp-desc">Xây dựng và sửa chữa nhà ở cho 20 hộ gia đình nghèo không có chỗ ở an toàn tại Đắk Lắk.</div>
+        <div class="camp-progress"><div class="camp-bar"><div class="camp-fill fill-clay" style="width:60%"></div></div><div class="camp-meta"><span>60% đạt được</span><span>30 ngày còn lại</span></div></div>
+        <div class="camp-footer"><div class="raised"><span>120,000,000</span> / 200,000,000 đ</div><button class="donate-btn" onclick="openQR('Nhà Đại đoàn kết',100000)">Ủng hộ</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-header fade-in" style="text-align:center">
+    <span class="section-tag">Tác động</span>
+    <h2 class="section-title">Những con số nói lên tất cả</h2>
+    <p class="section-sub" style="margin:0 auto">Trong 5 năm hoạt động, TuỳTâm đã chạm đến hàng trăm nghìn cuộc đời.</p>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card fade-in"><div class="impact-icon">❤️</div><div class="impact-num" data-count="12400">0</div><div class="impact-lbl">Nhà hảo tâm tin tưởng</div></div>
+    <div class="impact-card fade-in"><div class="impact-icon">🎯</div><div class="impact-num" data-count="284">0</div><div class="impact-lbl">Chiến dịch hoàn thành</div></div>
+    <div class="impact-card fade-in"><div class="impact-icon">🏘️</div><div class="impact-num" data-count="58000">0</div><div class="impact-lbl">Người được hỗ trợ</div></div>
+    <div class="impact-card fade-in"><div class="impact-icon">🌏</div><div class="impact-num" data-count="63">0</div><div class="impact-lbl">Tỉnh thành phủ sóng</div></div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="donate-layout">
+    <div class="fade-in">
+      <span class="section-tag" style="background:rgba(255,255,255,.2);color:#fff">Quyên góp</span>
+      <h2 class="section-title">Cùng nhau tạo<br>nên điều kỳ diệu</h2>
+      <p class="section-sub">Dù chỉ 50,000đ, bạn đã có thể giúp một đứa trẻ có sách học, một người già có thuốc uống.</p>
+      <div class="donate-perks" style="margin-top:2.5rem">
+        <div class="perk">
+          <div class="perk-icon">🔐</div>
+          <div class="perk-text"><h4>Thanh toán qua PayOS</h4><p>Tích hợp PayOS — hỗ trợ VietQR, chuyển khoản ngân hàng, MoMo, ZaloPay, VNPay an toàn.</p></div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📊</div>
+          <div class="perk-text"><h4>Minh bạch 100%</h4><p>Bạn có thể theo dõi từng đồng quyên góp được sử dụng như thế nào.</p></div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🧾</div>
+          <div class="perk-text"><h4>Biên lai điện tử</h4><p>Nhận biên lai ngay lập tức qua email, có giá trị cho mục đích thuế.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="donate-form fade-in">
+      <h3 style="margin-bottom:1.5rem;font-family:'Playfair Display',serif;font-size:1.4rem">Điền thông tin quyên góp</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Họ và tên</label><input type="text" id="donor-name" placeholder="Nguyễn Văn A"></div>
+        <div class="form-group"><label>Số điện thoại</label><input type="text" placeholder="0901 234 567"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem"><label>Email</label><input type="email" placeholder="email@gmail.com"></div>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label>Chọn chiến dịch</label>
+        <select id="donor-campaign">
+          <option value="Xây trường Hà Giang">Xây trường Hà Giang</option>
+          <option value="Phẫu thuật tim trẻ em">Phẫu thuật tim trẻ em</option>
+          <option value="Lũ lụt miền Trung">Lũ lụt miền Trung</option>
+          <option value="Học bổng vượt khó">Học bổng vượt khó</option>
+          <option value="Hỗ trợ chung">Hỗ trợ chung</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:.75rem"><label>Số tiền quyên góp</label></div>
+      <div class="amount-chips">
+        <span class="chip" onclick="selectChip(this,50000)">50.000đ</span>
+        <span class="chip active" onclick="selectChip(this,100000)">100.000đ</span>
+        <span class="chip" onclick="selectChip(this,200000)">200.000đ</span>
+        <span class="chip" onclick="selectChip(this,500000)">500.000đ</span>
+        <span class="chip" onclick="selectChip(this,0)">Khác</span>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem"><input type="number" id="amount-input" placeholder="100000" value="100000" min="10000"></div>
+      <button class="btn-donate" onclick="submitDonate()">💛 Quyên góp qua PayOS</button>
+      <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.75rem;font-size:.72rem;color:rgba(255,255,255,.6)">
+        <span>🔒 SSL</span><span>·</span><span>VietQR</span><span>·</span><span>PayOS</span><span>·</span><span>MoMo</span><span>·</span><span>ZaloPay</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-header fade-in">
+    <span class="section-tag">Quản lý</span>
+    <h2 class="section-title">Bảng điều khiển</h2>
+    <p class="section-sub">Theo dõi và quản lý toàn bộ hoạt động từ thiện một cách trực quan.</p>
+  </div>
+  <div class="dash-grid fade-in">
+    <div class="dash-kpi"><div class="kpi-icon kpi-clay">💰</div><div><div class="kpi-val">4.2 tỷ</div><div class="kpi-lbl">Tổng quyên góp tháng này</div><div class="kpi-trend trend-up">↑ 18% so với tháng trước</div></div></div>
+    <div class="dash-kpi"><div class="kpi-icon kpi-moss">👥</div><div><div class="kpi-val">847</div><div class="kpi-lbl">Nhà hảo tâm mới tháng này</div><div class="kpi-trend trend-up">↑ 12% so với tháng trước</div></div></div>
+    <div class="dash-kpi"><div class="kpi-icon kpi-gold">🏆</div><div><div class="kpi-val">6</div><div class="kpi-lbl">Chiến dịch hoàn thành</div><div class="kpi-trend trend-dn">↓ 2 so với tháng trước</div></div></div>
+  </div>
+  <div class="dash-table-wrap fade-in">
+    <div class="dash-table-hdr">
+      <h3>Giao dịch quyên góp gần đây</h3>
+      <div style="display:flex;gap:.5rem">
+        <button class="btn-outline" style="font-size:.8rem;padding:.4rem 1rem;color:var(--payos-blue);border-color:var(--payos-blue)" onclick="openPayosConfig()">⚙️ PayOS</button>
+        <button class="btn-outline" style="font-size:.8rem;padding:.4rem 1rem" onclick="openModal('add-modal')">+ Thêm mới</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this)">Tất cả</div>
+      <div class="tab" onclick="switchTab(this)">Chờ duyệt</div>
+      <div class="tab" onclick="switchTab(this)">Đã xác nhận</div>
+      <div class="tab" onclick="switchTab(this)">Đã giải ngân</div>
+    </div>
+    <table id="donation-table">
+      <thead><tr><th>#</th><th>Nhà hảo tâm</th><th>Chiến dịch</th><th>Số tiền</th><th>Ngày</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-header-row fade-in">
+    <div>
+      <span class="section-tag">Tin tức</span>
+      <h2 class="section-title">Câu chuyện từ cộng đồng</h2>
+    </div>
+    <a href="#" class="btn-outline" style="font-size:.85rem;padding:.5rem 1.2rem">Xem tất cả →</a>
+  </div>
+  <div class="news-grid fade-in">
+    <div class="news-main" onclick="openStory('hoa')">
+      <img class="news-main-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Em Hoa học tập" loading="lazy">
+      <div class="news-main-body">
+        <div class="news-date">04/04/2026 · Câu chuyện</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin:.5rem 0;line-height:1.3">Em Hoa, cô bé người Mông đầu tiên thi đỗ Đại học Y Hà Nội</h3>
+        <p style="font-size:.875rem;color:var(--muted);line-height:1.7">Sinh ra trong gia đình có 7 anh chị em ở Đồng Văn, Hà Giang, Hoa từng tưởng rằng việc học chỉ là giấc mơ. Nhờ học bổng của TừTâm, giấc mơ đó đã thành hiện thực...</p>
+        <span class="news-read-more">Đọc câu chuyện đầy đủ →</span>
+      </div>
+    </div>
+    <div class="news-card" onclick="openStory('muahexanh')">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=80" alt="Tình nguyện viên" loading="lazy">
+      <div class="news-card-body">
+        <div class="news-date">01/04/2026</div>
+        <div class="news-ttl">Chương trình "Mùa hè xanh" kết nối 500 tình nguyện viên sinh viên</div>
+        <span class="news-read-more" style="font-size:.78rem">Đọc thêm →</span>
+      </div>
+    </div>
+    <div class="news-card" onclick="openStory('vingroup')">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&q=80" alt="Đối tác doanh nghiệp" loading="lazy">
+      <div class="news-card-body">
+        <div class="news-date">28/03/2026</div>
+        <div class="news-ttl">Tập đoàn Vingroup cam kết đối tác chiến lược 10 tỷ đồng/năm</div>
+        <span class="news-read-more" style="font-size:.78rem">Đọc thêm →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-tag">Liên hệ</span>
+    <h2 class="section-title">Kết nối với Admin</h2>
+    <p class="section-sub">Có câu hỏi hay cần hỗ trợ? Đội ngũ quản trị TừTâm sẵn sàng giải đáp bạn.</p>
+  </div>
+  <div class="contact-layout">
+    <div class="fade-in">
+      <div class="contact-info-cards">
+        <a href="mailto:phuocnht.25itb@vku.udn.vn" class="contact-card">
+          <div class="contact-card-icon icon-mail">✉️</div>
+          <div class="contact-card-info">
+            <h4>Email Admin</h4>
+            <p>Phản hồi trong vòng 24 giờ làm việc</p>
+            <a href="mailto:phuocnht.25itb@vku.udn.vn">phuocnht.25itb@vku.udn.vn</a>
+          </div>
+        </a>
+        <div class="contact-card" onclick="window.open('https://zalo.me/0961551829','_blank')">
+          <div class="contact-card-icon icon-zalo">💬</div>
+          <div class="contact-card-info">
+            <h4>Zalo Admin</h4>
+            <p>Nhắn tin trực tiếp, hỗ trợ nhanh nhất</p>
+            <div style="margin-top:.3rem;display:flex;align-items:center;gap:.5rem">
+              <span style="font-weight:700;font-size:.95rem;color:var(--charcoal)">0961 551 829</span>
+              <span class="zalo-badge">Zalo</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card" style="cursor:default">
+          <div class="contact-card-icon icon-hours">🕐</div>
+          <div class="contact-card-info">
+            <h4>Giờ hỗ trợ</h4>
+            <p>Thứ 2 – Thứ 6: 08:00 – 17:30</p>
+            <p>Thứ 7: 08:00 – 12:00</p>
+          </div>
+        </div>
+        <div class="contact-card" style="cursor:default">
+          <div class="contact-card-icon icon-addr">📍</div>
+          <div class="contact-card-info">
+            <h4>Địa chỉ văn phòng</h4>
+            <p>Đại học Kinh tế – ĐH Đà Nẵng</p>
+            <p>71 Ngũ Hành Sơn, Đà Nẵng</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box fade-in">
+      <h3>Gửi tin nhắn cho Admin</h3>
+      <div class="cfg"><label>Họ và tên</label><input type="text" placeholder="Nguyễn Văn A"></div>
+      <div class="cfg"><label>Email</label><input type="email" placeholder="email@gmail.com"></div>
+      <div class="cfg">
+        <label>Chủ đề</label>
+        <select>
+          <option>Câu hỏi về quyên góp</option>
+          <option>Báo cáo vấn đề</option>
+          <option>Hợp tác / Tài trợ</option>
+          <option>Khác</option>
+        </select>
+      </div>
+      <div class="cfg"><label>Nội dung</label><textarea rows="4" placeholder="Nhập nội dung tin nhắn..."></textarea></div>
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+        <button class="btn-contact" onclick="sendContact()">📨 Gửi tin nhắn</button>
+        <div style="font-size:.78rem;color:var(--muted)">hoặc liên hệ qua Email / Zalo bên cạnh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Từ<span style="color:rgba(255,255,255,.7)">Tâm</span></div>
+      <p>Nền tảng từ thiện minh bạch hàng đầu Việt Nam. Kết nối yêu thương — Lan tỏa hy vọng.</p>
+      <div style="margin-top:1.2rem;display:flex;flex-direction:column;gap:.5rem">
+        <a href="mailto:phuocnht.25itb@vku.udn.vn" style="color:rgba(255,255,255,.6);font-size:.82rem;text-decoration:none;display:flex;align-items:center;gap:.5rem">✉️ phuocnht.25itb@vku.udn.vn</a>
+        <a href="https://zalo.me/0961551829" target="_blank" style="color:rgba(255,255,255,.6);font-size:.82rem;text-decoration:none;display:flex;align-items:center;gap:.5rem">💬 Zalo: 0961 551 829</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Chiến dịch</h4>
+      <a href="#">Giáo dục</a><a href="#">Y tế</a><a href="#">Thiên tai</a><a href="#">Nhà ở</a><a href="#">Trẻ em</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tổ chức</h4>
+      <a href="#">Về chúng tôi</a><a href="#">Đội ngũ</a><a href="#">Đối tác</a><a href="#">Báo cáo tài chính</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <a href="#">Câu hỏi thường gặp</a>
+      <a href="#contact">Liên hệ Admin</a>
+      <a href="#">Chính sách bảo mật</a>
+      <a href="#">Điều khoản dịch vụ</a>
+      <a href="#" onclick="openModal('auth-modal');return false">Đăng nhập / Đăng ký</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TừTâm. Được cấp phép bởi Bộ Lao động – Thương binh và Xã hội.</span>
+    <span>📍 Đà Nẵng, Việt Nam</span>
+  </div>
+</footer>
+
+<!-- ══════ AUTH MODAL ══════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" style="max-width:440px">
+    <button class="modal-close" onclick="closeModal('auth-modal')">×</button>
+    <div style="text-align:center;margin-bottom:1.2rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--clay)">Từ<span style="color:var(--charcoal)">Tâm</span></div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">Chào mừng bạn 👋</p>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</div>
+      <div class="auth-tab" onclick="switchAuthTab('register')">Đăng ký</div>
+    </div>
+    <div class="auth-pane active" id="pane-login">
+      <div class="fg"><label>Email</label><input type="email" id="login-email" placeholder="email@gmail.com"></div>
+      <div class="fg">
+        <label style="display:flex;justify-content:space-between">Mật khẩu <a href="#" class="forgot-link">Quên mật khẩu?</a></label>
+        <div class="input-icon-wrap"><input type="password" id="login-pass" placeholder="••••••••"><span class="input-icon" onclick="togglePass('login-pass',this)">👁</span></div>
+      </div>
+      <button class="modal-btn" onclick="doLogin()">🔑 Đăng nhập</button>
+      <div class="auth-divider">hoặc tiếp tục với</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+      </div>
+      <div class="auth-footer-txt">Chưa có tài khoản? <a onclick="switchAuthTab('register')">Đăng ký ngay</a></div>
+    </div>
+    <div class="auth-pane" id="pane-register">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+        <div class="fg"><label>Họ</label><input type="text" id="reg-last" placeholder="Nguyễn"></div>
+        <div class="fg"><label>Tên</label><input type="text" id="reg-first" placeholder="Văn A"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" id="reg-email" placeholder="email@gmail.com"></div>
+      <div class="fg"><label>Số điện thoại</label><input type="tel" id="reg-phone" placeholder="0901 234 567"></div>
+      <div class="fg">
+        <label>Mật khẩu</label>
+        <div class="input-icon-wrap"><input type="password" id="reg-pass" placeholder="Tối thiểu 8 ký tự"><span class="input-icon" onclick="togglePass('reg-pass',this)">👁</span></div>
+      </div>
+      <div class="fg">
+        <label>Xác nhận mật khẩu</label>
+        <div class="input-icon-wrap"><input type="password" id="reg-pass2" placeholder="Nhập lại mật khẩu"><span class="input-icon" onclick="togglePass('reg-pass2',this)">👁</span></div>
+      </div>
+      <div class="auth-agree">
+        <input type="checkbox" id="agree-check">
+        <label for="agree-check">Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách bảo mật</a> của TừTâm</label>
+      </div>
+      <button class="modal-btn" onclick="doRegister()">🌱 Tạo tài khoản</button>
+      <div class="auth-divider">hoặc tiếp tục với</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')">📘 Facebook</button>
+      </div>
+      <div class="auth-footer-txt">Đã có tài khoản? <a onclick="switchAuthTab('login')">Đăng nhập</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAYOS CONFIG MODAL ══════ -->
+<div class="modal-overlay" id="payos-config-modal">
+  <div class="modal payos-config-modal">
+    <button class="modal-close" onclick="closeModal('payos-config-modal')">×</button>
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+      <div style="width:44px;height:44px;background:#EEF5FF;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">💳</div>
+      <div><h2 style="font-size:1.4rem">Cấu hình PayOS</h2><p style="font-size:.8rem;color:var(--muted)">Kết nối cổng thanh toán cho TừTâm</p></div>
+    </div>
+
+    <div class="payos-config-header">
+      <h4>ℹ️ Hướng dẫn lấy thông tin</h4>
+      <p>Đăng nhập <a href="https://my.payos.vn" target="_blank">my.payos.vn</a> → Tài khoản → API Keys để lấy Client ID, API Key và Checksum Key. Xem thêm tài liệu tại <a href="https://payos.vn/docs" target="_blank">payos.vn/docs</a>.</p>
+    </div>
+
+    <!-- PayOS API Keys -->
+    <div class="config-section">
+      <div class="config-section-title">🔑 PayOS API Keys</div>
+      <div class="input-group">
+        <label>Client ID <span style="color:#C97878">*</span></label>
+        <input type="text" id="cfg-client-id" placeholder="798f5e59-49c2-4524-96f5-e6fcbe4036d8">
+        <div class="config-note">ℹ️ UUID định danh ứng dụng của bạn trên hệ thống PayOS.</div>
+      </div>
+      <div class="input-group">
+        <label>API Key <span style="color:#C97878">*</span></label>
+        <div class="input-icon-wrap">
+          <input type="password" id="cfg-api-key" placeholder="479d9896-86db-4669-9eca-aae9ac8cebfa">
+          <span class="input-icon" onclick="togglePass('cfg-api-key',this)" style="right:1rem">👁</span>
+        </div>
+        <div class="config-note">ℹ️ Dùng để xác thực API call. Giữ bí mật tuyệt đối.</div>
+      </div>
+      <div class="input-group">
+        <label>Checksum Key <span style="color:#C97878">*</span></label>
+        <div class="input-icon-wrap">
+          <input type="password" id="cfg-checksum-key" placeholder="49f094479d1de83635f4ed03c2f73e406d51859e687de04e9dd31cd2e332833a">
+          <span class="input-icon" onclick="togglePass('cfg-checksum-key',this)" style="right:1rem">👁</span>
+        </div>
+        <div class="config-note">⚠️ Dùng để ký và xác minh webhook. Không chia sẻ công khai.</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <label class="test-mode-toggle">
+          <div class="toggle-wrap">
+            <input type="checkbox" id="cfg-test-mode" checked>
+            <div class="toggle-slider"></div>
+          </div>
+          Chế độ Sandbox (Test)
+        </label>
+        <div style="font-size:.75rem;color:var(--muted)">Tắt khi triển khai thực tế</div>
+      </div>
+    </div>
+
+    <!-- Thông tin ngân hàng thụ hưởng -->
+    <div class="config-section">
+      <div class="config-section-title">🏦 Tài khoản ngân hàng thụ hưởng</div>
+      <div class="input-group">
+        <label>Ngân hàng</label>
+        <select id="cfg-bank">
+          <option value="MB">MB Bank (Quân đội)</option>
+          <option value="VCB">Vietcombank</option>
+          <option value="TCB">Techcombank</option>
+          <option value="VTB">VietinBank</option>
+          <option value="BIDV">BIDV</option>
+          <option value="ACB">ACB</option>
+          <option value="TPB">TPBank</option>
+          <option value="MSB">MSB</option>
+          <option value="VPB">VPBank</option>
+          <option value="STB">Sacombank</option>
+          <option value="OCB">OCB</option>
+          <option value="SHB">SHB</option>
+        </select>
+      </div>
+      <div class="cfg-row">
+        <div class="input-group">
+          <label>Số tài khoản</label>
+          <input type="text" id="cfg-acc-no" placeholder="1125126127">
+        </div>
+        <div class="input-group">
+          <label>Tên chủ tài khoản</label>
+          <input type="text" id="cfg-acc-name" placeholder="NGUYEN HUYNH THIEN PHUOC">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Webhook URL (nhận callback thanh toán)</label>
+        <input type="url" id="cfg-webhook" placeholder="https://yourdomain.com/api/payos/webhook">
+        <div class="config-note">ℹ️ PayOS sẽ gọi URL này sau mỗi giao dịch thành công. Cần backend để xử lý.</div>
+      </div>
+    </div>
+
+    <div id="cfg-status" class="config-status warn" style="display:none"></div>
+
+    <button class="btn-save-config" onclick="savePayosConfig()">💾 Lưu cấu hình PayOS</button>
+    <p style="font-size:.72rem;color:var(--muted);text-align:center;margin-top:.75rem">⚠️ API Key và Checksum Key được lưu local. Để bảo mật tối đa, hãy cấu hình trên backend server.</p>
+  </div>
+</div>
+
+<!-- ══════ QR PAYMENT MODAL ══════ -->
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal qr-modal">
+    <button class="modal-close" onclick="closeModal('qr-modal')">×</button>
+    <h2 style="font-size:1.3rem">Thanh toán qua PayOS</h2>
+    <p style="font-size:.83rem;color:var(--muted);margin-top:.25rem">Chiến dịch: <strong id="qr-campaign-name" style="color:var(--clay)">—</strong></p>
+
+    <div class="qr-steps">
+      <div class="qr-step active"><div class="qr-step-num">1</div><span>Chọn số tiền</span></div>
+      <div class="qr-step-line"></div>
+      <div class="qr-step active"><div class="qr-step-num">2</div><span>Quét QR</span></div>
+      <div class="qr-step-line"></div>
+      <div class="qr-step" id="step3"><div class="qr-step-num">3</div><span>Xác nhận</span></div>
+    </div>
+
+    <div class="qr-container">
+      <div class="payos-header">
+        <span>🔵</span>
+        <span>Powered by PayOS · VietQR</span>
+      </div>
+      <div class="qr-amount-badge" id="qr-amount-display">100.000đ</div>
+      <div class="qr-image-wrap">
+        <div class="qr-loading" id="qr-loading">
+          <div class="qr-spinner"></div>
+          <span>Đang tạo mã QR...</span>
+        </div>
+        <img id="qr-img" src="" alt="QR Code PayOS" style="width:100%;height:100%;object-fit:contain;border-radius:12px;display:none;" onload="qrLoaded()">
+      </div>
+      <div class="qr-timer" id="qr-timer">⏱ Mã QR còn hiệu lực: <span id="qr-countdown">14:59</span></div>
+      <div class="qr-bank-info">
+        <div class="qr-bank-row">
+          <span>Cổng thanh toán</span>
+          <span>PayOS · VietQR</span>
+        </div>
+        <div class="qr-bank-row">
+          <span>Ngân hàng</span>
+          <span id="qr-bank-name">MB Bank</span>
+        </div>
+        <div class="qr-bank-row">
+          <span>Số tài khoản</span>
+          <span id="qr-acc-no">—<button class="copy-btn" onclick="copyText('qr-acc-no-val')">Sao chép</button></span>
+          <span id="qr-acc-no-val" style="display:none"></span>
+        </div>
+        <div class="qr-bank-row">
+          <span>Tên tài khoản</span>
+          <span id="qr-acc-name">NGUYEN HUYNH THIEN PHUOC</span>
+        </div>
+        <div class="qr-bank-row">
+          <span>Số tiền</span>
+          <span id="qr-amount-text" style="color:var(--clay)">—</span>
+        </div>
+        <div class="qr-bank-row">
+          <span>Nội dung CK</span>
+          <span style="display:flex;align-items:center;gap:.2rem">
+            <span id="qr-content-display" style="font-size:.75rem">TUTAM-DONG-GOP</span>
+            <button class="copy-btn" onclick="copyText('qr-content-val')">Sao chép</button>
+          </span>
+          <span id="qr-content-val" style="display:none"></span>
+        </div>
+      </div>
+      <p class="qr-note">Dùng app <strong>ngân hàng, MoMo, ZaloPay, VNPay</strong> hoặc camera điện thoại để quét. Biên lai sẽ gửi qua email sau khi xác nhận.</p>
+    </div>
+    <div class="qr-actions">
+      <button class="qr-btn-secondary" onclick="closeModal('qr-modal')">← Quay lại</button>
+      <button class="qr-btn-primary" onclick="confirmQRDone()">✅ Tôi đã chuyển khoản</button>
+    </div>
+    <div class="payos-badge">
+      🔒 Bảo mật SSL 256-bit · Powered by <a href="https://my.payos.vn" target="_blank">PayOS</a>
+    </div>
+    <div class="secure-icons">
+      <div class="secure-icon">🏦 VietQR</div>
+      <div class="secure-icon">📱 MoMo</div>
+      <div class="secure-icon">💙 ZaloPay</div>
+      <div class="secure-icon">🔴 VNPay</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK DONATE MODAL -->
+<div class="modal-overlay" id="donate-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('donate-modal')">×</button>
+    <h2>Quyên góp nhanh</h2>
+    <p style="font-size:.875rem;color:var(--muted);margin-bottom:1.5rem">Điền thông tin và thanh toán qua PayOS</p>
+    <div class="modal-form">
+      <div class="form-group"><label>Họ tên</label><input type="text" id="quick-name" placeholder="Nguyễn Văn A"></div>
+      <div class="form-group"><label>Email (nhận biên lai)</label><input type="email" id="quick-email" placeholder="email@gmail.com"></div>
+      <div class="form-group">
+        <label>Chiến dịch</label>
+        <select id="quick-camp">
+          <option value="Xây trường Hà Giang">Xây trường Hà Giang</option>
+          <option value="Phẫu thuật tim trẻ em">Phẫu thuật tim trẻ em</option>
+          <option value="Lũ lụt miền Trung">Lũ lụt miền Trung</option>
+          <option value="Học bổng vượt khó">Học bổng vượt khó</option>
+          <option value="Hỗ trợ chung">Hỗ trợ chung</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Số tiền (đồng)</label><input type="number" id="quick-amount" placeholder="100000" value="100000" min="10000"></div>
+      <button class="modal-btn" onclick="submitQuickDonate()">💛 Tiếp tục & Xem QR PayOS</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD TRANSACTION MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('add-modal')">×</button>
+    <h2>Thêm giao dịch mới</h2>
+    <p style="font-size:.875rem;color:var(--muted);margin-bottom:1.5rem">Nhập thông tin giao dịch quyên góp</p>
+    <div class="modal-form">
+      <div class="form-group"><label>Tên nhà hảo tâm</label><input type="text" id="new-donor" placeholder="Nguyễn Văn A"></div>
+      <div class="form-group">
+        <label>Chiến dịch</label>
+        <select id="new-camp">
+          <option>Xây trường Hà Giang</option><option>Phẫu thuật tim trẻ em</option>
+          <option>Lũ lụt miền Trung</option><option>Học bổng vượt khó</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Số tiền (đồng)</label><input type="number" id="new-amount" placeholder="500000"></div>
+      <button class="modal-btn" onclick="addTransaction()">✅ Thêm giao dịch</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ NEWS STORY MODAL ══════ -->
+<div class="modal-overlay" id="story-modal">
+  <div class="modal story-modal" style="max-width:680px">
+    <button class="modal-close" onclick="closeModal('story-modal')" style="background:rgba(255,255,255,.9);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;z-index:10">×</button>
+    <img id="story-cover-img" class="story-cover" src="" alt="">
+    <div class="story-meta">
+      <span class="story-cat" id="story-cat-label"></span>
+      <span class="story-date" id="story-date-label"></span>
+      <span class="story-author" id="story-author-label"></span>
+    </div>
+    <h1 class="story-h1" id="story-headline"></h1>
+    <div class="story-lead" id="story-lead"></div>
+    <div class="story-body" id="story-body"></div>
+    <div class="story-footer">
+      <div class="story-share">
+        Chia sẻ:
+        <button class="share-btn" onclick="shareStory('facebook')">📘 Facebook</button>
+        <button class="share-btn" onclick="shareStory('zalo')">💬 Zalo</button>
+        <button class="share-btn" onclick="copyLink()">🔗 Sao chép link</button>
+      </div>
+      <button class="story-donate-cta" onclick="closeModal('story-modal');openModal('donate-modal')">💛 Ủng hộ ngay</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-icon">✅</span><span id="toast-msg">Thành công!</span></div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── PAYOS CONFIG (stored locally) ──
+let payosConfig = JSON.parse(localStorage.getItem('tutam_payos') || '{}');
+let qrTimer = null;
+
+// ── TABLE DATA ──
+let donations = [
+  {id:1, donor:'Nguyễn Huỳnh Thiên Phước', campaign:'Hỗ trợ khẩn cấp lũ lụt miền Trung 2025', amount:'8,000,000,000đ', date:'01/04/2026', status:'confirmed'},
+  {id:2, donor:'Trần Văn Tịnh', campaign:'Tủ sách cho 30 trường tiểu học vùng sâu', amount:'20,000đ', date:'05/04/2026', status:'pending'},
+  {id:1, donor:'Trần Minh Khoa', campaign:'Xây trường Hà Giang', amount:'2,000,000đ', date:'06/04/2026', status:'confirmed'},
+  {id:2, donor:'Nguyễn Thị Lan', campaign:'Phẫu thuật tim trẻ em', amount:'500,000đ', date:'05/04/2026', status:'pending'},
+  {id:3, donor:'Lê Văn Phúc', campaign:'Lũ lụt miền Trung', amount:'5,000,000đ', date:'05/04/2026', status:'disbursed'},
+  {id:4, donor:'Phạm Hoàng Nam', campaign:'Học bổng vượt khó', amount:'1,000,000đ', date:'04/04/2026', status:'confirmed'},
+  {id:5, donor:'Hoàng Thị Mai', campaign:'Xây trường Hà Giang', amount:'300,000đ', date:'04/04/2026', status:'pending'},
+  {id:6, donor:'Vũ Đức Anh', campaign:'Phẫu thuật tim trẻ em', amount:'10,000,000đ', date:'03/04/2026', status:'disbursed'},
+];
+const statusMap = {
+  confirmed:{label:'Đã xác nhận',cls:'badge-success'},
+  pending:{label:'Chờ duyệt',cls:'badge-warn'},
+  disbursed:{label:'Đã giải ngân',cls:'badge-info'}
+};
+
+function renderTable() {
+  document.getElementById('table-body').innerHTML = donations.map((d,i) => `
+    <tr>
+      <td>${d.id}</td><td><b>${d.donor}</b></td><td>${d.campaign}</td>
+      <td style="font-weight:600;color:var(--clay)">${d.amount}</td>
+      <td>${d.date}</td>
+      <td><span class="badge ${statusMap[d.status].cls}">${statusMap[d.status].label}</span></td>
+      <td><button onclick="deleteRow(${i})" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem" title="Xóa">🗑️</button></td>
+    </tr>`).join('');
+}
+function deleteRow(i) { donations.splice(i,1); renderTable(); showToast('Đã xóa giao dịch'); }
+function addTransaction() {
+  const donor = document.getElementById('new-donor').value.trim();
+  const camp = document.getElementById('new-camp').value;
+  const amount = parseInt(document.getElementById('new-amount').value);
+  if (!donor || !amount) { showToast('Vui lòng điền đầy đủ thông tin','⚠️'); return; }
+  donations.unshift({id:donations.length+1, donor, campaign:camp, amount:amount.toLocaleString('vi-VN')+'đ', date:new Date().toLocaleDateString('vi-VN'), status:'pending'});
+  renderTable(); closeModal('add-modal'); showToast('Đã thêm giao dịch mới');
+}
+
+// ── MODALS ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'qr-modal' && qrTimer) { clearInterval(qrTimer); qrTimer = null; }
+}
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => {
+  if (e.target === m) { m.classList.remove('open'); if (qrTimer) { clearInterval(qrTimer); qrTimer = null; } }
+}));
+
+// ── PAYOS CONFIG ──
+function openPayosConfig() {
+  document.getElementById('user-menu').classList.remove('open');
+  // Populate existing config
+  if (payosConfig.clientId) document.getElementById('cfg-client-id').value = payosConfig.clientId;
+  if (payosConfig.apiKey) document.getElementById('cfg-api-key').value = payosConfig.apiKey;
+  if (payosConfig.checksumKey) document.getElementById('cfg-checksum-key').value = payosConfig.checksumKey;
+  if (payosConfig.bank) document.getElementById('cfg-bank').value = payosConfig.bank;
+  if (payosConfig.accNo) document.getElementById('cfg-acc-no').value = payosConfig.accNo;
+  if (payosConfig.accName) document.getElementById('cfg-acc-name').value = payosConfig.accName;
+  if (payosConfig.webhook) document.getElementById('cfg-webhook').value = payosConfig.webhook;
+  if (payosConfig.testMode !== undefined) document.getElementById('cfg-test-mode').checked = payosConfig.testMode;
+  updateConfigStatus();
+  openModal('payos-config-modal');
+}
+
+function savePayosConfig() {
+  const clientId = document.getElementById('cfg-client-id').value.trim();
+  const apiKey = document.getElementById('cfg-api-key').value.trim();
+  const checksumKey = document.getElementById('cfg-checksum-key').value.trim();
+  const bank = document.getElementById('cfg-bank').value;
+  const accNo = document.getElementById('cfg-acc-no').value.trim();
+  const accName = document.getElementById('cfg-acc-name').value.trim();
+  const webhook = document.getElementById('cfg-webhook').value.trim();
+  const testMode = document.getElementById('cfg-test-mode').checked;
+
+  if (!clientId || !apiKey || !checksumKey) {
+    showConfigStatus('warn','⚠️ Vui lòng nhập đủ Client ID, API Key và Checksum Key.');
+    return;
+  }
+  if (!accNo || !accName) {
+    showConfigStatus('warn','⚠️ Vui lòng nhập số tài khoản và tên tài khoản ngân hàng.');
+    return;
+  }
+
+  payosConfig = { clientId, apiKey, checksumKey, bank, accNo, accName, webhook, testMode };
+  localStorage.setItem('tutam_payos', JSON.stringify(payosConfig));
+
+  showConfigStatus('ok','✅ Cấu hình PayOS đã được lưu thành công!');
+  setTimeout(() => {
+    closeModal('payos-config-modal');
+    showToast('PayOS đã được cấu hình! Thanh toán đã sẵn sàng. 💳');
+  }, 1200);
+}
+
+function showConfigStatus(type, msg) {
+  const el = document.getElementById('cfg-status');
+  el.className = 'config-status ' + type;
+  el.textContent = msg;
+  el.style.display = 'flex';
+}
+function updateConfigStatus() {
+  const el = document.getElementById('cfg-status');
+  if (payosConfig.clientId && payosConfig.apiKey) {
+    showConfigStatus('ok', '✅ PayOS đã kết nối — ' + (payosConfig.testMode ? 'Chế độ Sandbox' : 'Chế độ thực tế'));
+  } else {
+    showConfigStatus('warn', '⚠️ Chưa cấu hình PayOS — Vui lòng nhập API keys để kích hoạt thanh toán thực.');
+  }
+}
+
+// ── QR PAYMENT ──
+function buildVietQRUrl(bankId, accNo, accName, amount, content) {
+  // VietQR public API — tạo QR chuyển khoản ngân hàng thực tế
+  const base = 'https://img.vietqr.io/image';
+  const template = 'compact2';
+  const params = new URLSearchParams({
+    amount: amount,
+    addInfo: content,
+    accountName: accName || 'QUY TU THIEN TUTAM'
+  });
+  return `${base}/${bankId}-${accNo}-${template}.png?${params}`;
+}
+
+function openQR(campaignName, defaultAmount) {
+  const amount = defaultAmount || 100000;
+  const bank = payosConfig.bank || 'MB';
+  const accNo = payosConfig.accNo || '';
+  const accName = payosConfig.accName || 'QUY TU THIEN TUTAM';
+  const code = 'TUTAM' + campaignName.replace(/\s+/g,'').toUpperCase().substring(0,8);
+
+  document.getElementById('qr-campaign-name').textContent = campaignName;
+  document.getElementById('qr-amount-display').textContent = amount.toLocaleString('vi-VN') + 'đ';
+  document.getElementById('qr-amount-text').textContent = amount.toLocaleString('vi-VN') + ' đ';
+  document.getElementById('qr-bank-name').textContent = getBankName(bank);
+  document.getElementById('qr-content-display').textContent = code;
+  document.getElementById('qr-content-val').textContent = code;
+  document.getElementById('step3').classList.remove('active');
+
+  // Hiển thị số tài khoản
+  if (accNo) {
+    document.getElementById('qr-acc-no').innerHTML = accNo + '<button class="copy-btn" onclick="copyText(\'qr-acc-no-val\')">Sao chép</button>';
+    document.getElementById('qr-acc-no-val').textContent = accNo;
+  } else {
+    document.getElementById('qr-acc-no').innerHTML = '<span style="color:var(--muted);font-size:.75rem">⚠️ Chưa cấu hình tài khoản</span>';
+  }
+  document.getElementById('qr-acc-name').textContent = accName;
+
+  // Generate QR
+  const img = document.getElementById('qr-img');
+  img.style.display = 'none';
+  document.getElementById('qr-loading').style.display = 'flex';
+
+  if (accNo) {
+    img.src = buildVietQRUrl(bank, accNo, accName, amount, code);
+  } else {
+    // Fallback QR khi chưa cấu hình
+    const fallbackData = `Quyên góp TừTâm | ${campaignName} | ${amount.toLocaleString('vi-VN')}đ | ${code}`;
+    img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(fallbackData)}&color=8A5530&bgcolor=FFFDF9&margin=10`;
+  }
+
+  openModal('qr-modal');
+  startQRTimer(15 * 60);
+}
+
+function qrLoaded() {
+  document.getElementById('qr-loading').style.display = 'none';
+  document.getElementById('qr-img').style.display = 'block';
+}
+
+function startQRTimer(seconds) {
+  if (qrTimer) clearInterval(qrTimer);
+  let remaining = seconds;
+  function update() {
+    const m = Math.floor(remaining / 60).toString().padStart(2,'0');
+    const s = (remaining % 60).toString().padStart(2,'0');
+    document.getElementById('qr-countdown').textContent = m + ':' + s;
+    if (remaining <= 0) {
+      clearInterval(qrTimer);
+      document.getElementById('qr-timer').innerHTML = '⏰ Mã QR đã hết hạn. <button onclick="refreshQR()" style="color:var(--clay);background:none;border:none;cursor:pointer;font-weight:700">Tạo mới</button>';
+    }
+    remaining--;
+  }
+  update();
+  qrTimer = setInterval(update, 1000);
+}
+
+function refreshQR() {
+  const campaign = document.getElementById('qr-campaign-name').textContent;
+  const amountText = document.getElementById('qr-amount-text').textContent;
+  const amount = parseInt(amountText.replace(/\D/g,''));
+  document.getElementById('qr-timer').innerHTML = '⏱ Mã QR còn hiệu lực: <span id="qr-countdown">14:59</span>';
+  openQR(campaign, amount);
+}
+
+function getBankName(id) {
+  const names = {MB:'MB Bank',VCB:'Vietcombank',TCB:'Techcombank',VTB:'VietinBank',BIDV:'BIDV',ACB:'ACB',TPB:'TPBank',MSB:'MSB',VPB:'VPBank',STB:'Sacombank',OCB:'OCB',SHB:'SHB'};
+  return names[id] || id;
+}
+
+function submitDonate() {
+  const campaign = document.getElementById('donor-campaign').value;
+  const amount = parseInt(document.getElementById('amount-input').value) || 100000;
+  openQR(campaign, amount);
+}
+
+function submitQuickDonate() {
+  const amount = parseInt(document.getElementById('quick-amount').value) || 100000;
+  const camp = document.getElementById('quick-camp').value;
+  closeModal('donate-modal');
+  openQR(camp, amount);
+}
+
+function confirmQRDone() {
+  document.getElementById('step3').classList.add('active');
+  closeModal('qr-modal');
+  showToast('Cảm ơn bạn đã quyên góp! 💛 Biên lai sẽ gửi qua email.');
+}
+
+function selectChip(el, val) {
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  if (val) document.getElementById('amount-input').value = val;
+  else document.getElementById('amount-input').focus();
+}
+
+function copyText(id) {
+  const val = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(val).then(()=>showToast('Đã sao chép: ' + val,'📋')).catch(()=>{});
+}
+
+// ── AUTH ──
+let currentUser = null;
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i)=>t.classList.toggle('active',(i===0&&tab==='login')||(i===1&&tab==='register')));
+  document.getElementById('pane-login').classList.toggle('active', tab==='login');
+  document.getElementById('pane-register').classList.toggle('active', tab==='register');
+}
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (!email||!pass) { showToast('Vui lòng nhập email và mật khẩu','⚠️'); return; }
+  loginSuccess(email.split('@')[0]);
+}
+function doRegister() {
+  const last=document.getElementById('reg-last').value.trim(), first=document.getElementById('reg-first').value.trim();
+  const email=document.getElementById('reg-email').value.trim(), pass=document.getElementById('reg-pass').value;
+  const pass2=document.getElementById('reg-pass2').value, agreed=document.getElementById('agree-check').checked;
+  if (!last||!first||!email||!pass) { showToast('Vui lòng điền đầy đủ thông tin','⚠️'); return; }
+  if (pass!==pass2) { showToast('Mật khẩu xác nhận không khớp','❌'); return; }
+  if (!agreed) { showToast('Vui lòng đồng ý điều khoản dịch vụ','⚠️'); return; }
+  if (pass.length<8) { showToast('Mật khẩu phải có ít nhất 8 ký tự','⚠️'); return; }
+  loginSuccess(last+' '+first);
+}
+function socialLogin(p) { loginSuccess('Người dùng '+p); }
+function loginSuccess(name) {
+  currentUser = name;
+  closeModal('auth-modal');
+  document.getElementById('nav-actions').innerHTML = `
+    <div class="user-avatar" onclick="toggleUserMenu()" title="${name}">${name.charAt(0).toUpperCase()}</div>`;
+  showToast('Xin chào, '+name+'! 👋');
+}
+function toggleUserMenu() { document.getElementById('user-menu').classList.toggle('open'); }
+function logout() {
+  currentUser = null;
+  document.getElementById('user-menu').classList.remove('open');
+  document.getElementById('nav-actions').innerHTML = `
+    <button class="nav-login-btn" onclick="openModal('auth-modal')">Đăng nhập</button>
+    <button class="nav-cta" onclick="openModal('donate-modal')">Quyên góp ngay</button>`;
+  showToast('Đã đăng xuất. Hẹn gặp lại! 👋');
+}
+document.addEventListener('click', e => {
+  const m = document.getElementById('user-menu');
+  if (m.classList.contains('open') && !e.target.closest('.user-avatar') && !e.target.closest('#user-menu')) m.classList.remove('open');
+});
+function togglePass(id, icon) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  icon.textContent = inp.type==='password' ? '👁' : '🙈';
+}
+
+// ── CONTACT ──
+function sendContact() { showToast('Tin nhắn đã gửi! Admin sẽ phản hồi sớm 📨'); }
+
+// ── FILTER ──
+function filterCamp(el, cat) {
+  document.querySelectorAll('#camp-grid .campaign-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+function switchTab(el) {
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── NEWS STORIES ──
+const stories = {
+  hoa: {
+    cover: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80',
+    cat: 'Câu chuyện truyền cảm hứng',
+    date: '04/04/2026',
+    author: '✍️ Phóng viên TừTâm · 8 phút đọc',
+    headline: 'Em Hoa, cô bé người Mông đầu tiên thi đỗ Đại học Y Hà Nội',
+    lead: 'Sinh ra trong gia đình có 7 anh chị em ở Đồng Văn, Hà Giang, Hoa từng tưởng rằng việc học là điều xa xỉ. Học bổng TừTâm đã thắp sáng con đường em không dám mơ.',
+    body: `
+      <p>Ngôi nhà của gia đình Giàng A Sử nằm chênh vênh trên sườn núi đá tai mèo ở xã Lũng Cú, huyện Đồng Văn, Hà Giang. Ở độ cao gần 1.500m so với mực nước biển, mùa đông nhiệt độ xuống dưới 0°C, cái lạnh như cắt da cắt thịt. Trong ngôi nhà trình tường đất đó, Giàng Thị Hoa — con thứ 4 trong 7 anh chị em — đã lớn lên với giấc mơ trở thành bác sĩ.</p>
+      <h3>Giấc mơ từ bệnh tật</h3>
+      <p>Năm Hoa 9 tuổi, mẹ em bị ốm nặng. Cả gia đình phải đi bộ hơn 20km xuống huyện để khám bệnh. Nhìn những y bác sĩ tận tình chăm sóc mẹ, Hoa thầm nghĩ: "Lớn lên mình cũng sẽ như họ, chữa bệnh cho bà con mình."</p>
+      <div class="story-quote">
+        "Bố nói con gái không cần học nhiều, chỉ cần biết làm nương rẫy. Nhưng mình không muốn cuộc đời chỉ có thế. Mình muốn làm điều gì đó to lớn hơn."
+        <cite>— Giàng Thị Hoa, sinh viên Y1, Đại học Y Hà Nội</cite>
+      </div>
+      <h3>Học bổng TừTâm — Cánh cửa mở ra</h3>
+      <p>Năm lớp 10, cô giáo chủ nhiệm giới thiệu Hoa đăng ký học bổng TừTâm dành cho học sinh dân tộc thiểu số vùng cao. Hoa là 1 trong 12 em được chọn trong số hơn 200 hồ sơ toàn tỉnh Hà Giang. Học bổng 15 triệu đồng/năm giúp em trang trải học phí, sách vở và tiền ăn ở bán trú.</p>
+      <p>Ba năm liên tiếp, Hoa đạt học sinh giỏi cấp tỉnh môn Sinh học và Hóa học. Em tự học tiếng Kinh qua sách, xem video YouTube dạy học trên điện thoại cũ được tặng. Tháng 7/2025, kết quả thi tốt nghiệp THPT: Hoa đạt 28,5 điểm khối B — đủ điểm vào Đại học Y Hà Nội.</p>
+      <h3>Người đầu tiên trong làng vào đại học y</h3>
+      <p>Cả bản Lũng Cú chưa ai học y khoa. Ngày Hoa nhận giấy báo trúng tuyển, già làng tổ chức lễ ăn mừng với cả bản tham dự. Ông Giàng Mí Vàng, trưởng bản, xúc động nói: "Con Hoa làm rạng danh cả bản mình rồi. Từ nay con em chúng ta có tấm gương để noi theo."</p>
+      <p>Hiện Hoa đang học năm nhất tại Hà Nội. Em vừa nhận thêm suất học bổng của trường, vừa đi dạy kèm buổi tối để tự lo thêm chi phí sinh hoạt. Ước mơ của Hoa là sau khi ra trường sẽ trở về Hà Giang mở phòng khám cho bà con vùng cao.</p>
+      <div class="story-quote">
+        "Cảm ơn những nhà hảo tâm đã tin tưởng. Mình sẽ cố gắng để xứng đáng với sự tin tưởng đó. Khi ra trường, mình sẽ về chữa bệnh cho bà con mình."
+        <cite>— Giàng Thị Hoa</cite>
+      </div>
+    `
+  },
+  muahexanh: {
+    cover: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&q=80',
+    cat: 'Hoạt động cộng đồng',
+    date: '01/04/2026',
+    author: '✍️ Ban truyền thông TừTâm · 5 phút đọc',
+    headline: 'Chương trình "Mùa hè xanh" kết nối 500 tình nguyện viên sinh viên',
+    lead: 'Hơn 500 sinh viên từ 15 trường đại học tại Đà Nẵng, Huế, TP.HCM cùng đến với vùng sâu vùng xa, mang theo nhiệt huyết và sức trẻ để thay đổi những ngôi làng còn khó khăn.',
+    body: `
+      <p>Mùa hè năm nay, chương trình "Mùa hè xanh" do TừTâm phối hợp với Đoàn Thanh niên các trường đại học tổ chức đã ghi nhận con số kỷ lục: 512 tình nguyện viên sinh viên đăng ký tham gia, vượt gấp đôi so với năm ngoái.</p>
+      <h3>Những đội quân trẻ trung</h3>
+      <p>Chia thành 24 đội, các tình nguyện viên được phân công về 18 xã khó khăn tại Quảng Nam, Quảng Ngãi và Kon Tum. Mỗi đội hoạt động trong 3 tuần với lịch trình dày đặc: buổi sáng dạy học hè cho trẻ em, buổi chiều sửa chữa nhà cửa và công trình công cộng, buổi tối sinh hoạt văn nghệ giao lưu với bà con.</p>
+      <div class="story-quote">
+        "Mình đã từng nghĩ đây chỉ là một chuyến đi thực tế, nhưng hóa ra nó thay đổi cả cách mình nhìn về cuộc sống. Những đứa trẻ ở đây thiếu thốn vật chất nhưng nụ cười của chúng thì đầy ắp."
+        <cite>— Trần Minh Quân, sinh viên ĐH Bách khoa Đà Nẵng</cite>
+      </div>
+      <h3>Kết quả ấn tượng</h3>
+      <p>Sau 3 tuần, chương trình đã: dạy học hè cho 847 trẻ em; sơn và sửa chữa 12 phòng học; làm mới 3 sân chơi thiếu nhi; tặng 1.200 phần quà gồm sách vở, quần áo và đồ dùng học tập.</p>
+      <p>Đặc biệt, đội tình nguyện tại xã Trà Bui (Quảng Nam) đã hoàn thành việc lắp đặt hệ thống nước sạch cho 45 hộ dân — công trình mà bà con mong chờ hơn 10 năm nay.</p>
+      <h3>Mùa hè xanh 2027 — Đăng ký ngay!</h3>
+      <p>TừTâm sẽ mở đăng ký tình nguyện viên cho chương trình năm 2027 vào tháng 3 tới. Các bạn sinh viên quan tâm hãy theo dõi fanpage và website để không bỏ lỡ cơ hội ý nghĩa này.</p>
+    `
+  },
+  vingroup: {
+    cover: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=900&q=80',
+    cat: 'Đối tác & Tài trợ',
+    date: '28/03/2026',
+    author: '✍️ Phòng Quan hệ Đối ngoại · 3 phút đọc',
+    headline: 'Tập đoàn Vingroup cam kết đối tác chiến lược 10 tỷ đồng/năm',
+    lead: 'Lễ ký kết hợp tác chiến lược giữa TừTâm và Tập đoàn Vingroup đánh dấu mốc lớn trong hành trình kết nối doanh nghiệp Việt với hoạt động từ thiện minh bạch.',
+    body: `
+      <p>Ngày 27/03/2026, tại trụ sở Vingroup ở Hà Nội, TừTâm và Tập đoàn Vingroup đã chính thức ký kết biên bản ghi nhớ hợp tác chiến lược 3 năm (2026–2028), với tổng cam kết tài trợ lên đến 30 tỷ đồng.</p>
+      <h3>Nội dung hợp tác</h3>
+      <p>Theo thỏa thuận, Vingroup sẽ tài trợ 10 tỷ đồng/năm cho các chiến dịch từ thiện thông qua nền tảng TừTâm, tập trung vào 3 mảng: giáo dục cho trẻ em vùng cao (40%), y tế cộng đồng (35%), và hỗ trợ khẩn cấp thiên tai (25%).</p>
+      <div class="story-quote">
+        "Vingroup tin rằng doanh nghiệp có trách nhiệm với xã hội không chỉ qua đóng thuế mà còn qua hành động cụ thể. TừTâm là đối tác lý tưởng vì sự minh bạch và hiệu quả trong từng đồng tiền quyên góp."
+        <cite>— Đại diện Vingroup tại buổi lễ ký kết</cite>
+      </div>
+      <h3>Ý nghĩa với TừTâm</h3>
+      <p>Đây là khoản tài trợ doanh nghiệp lớn nhất trong lịch sử 5 năm hoạt động của TừTâm. Nguồn lực này sẽ giúp nền tảng mở rộng hoạt động đến 10 tỉnh thành mới, nâng tổng số tỉnh phủ sóng lên 63/63.</p>
+      <p>TừTâm cam kết công bố báo cáo tài chính chi tiết theo từng quý, đảm bảo Vingroup và cộng đồng có thể theo dõi từng đồng tiền được sử dụng như thế nào, đúng với tiêu chí minh bạch 100%.</p>
+      <h3>Lời mời gọi doanh nghiệp</h3>
+      <p>TừTâm đang mở rộng chương trình đối tác doanh nghiệp. Các công ty có nhu cầu đóng góp cho cộng đồng một cách có hệ thống, minh bạch và hiệu quả có thể liên hệ trực tiếp với đội ngũ qua email hoặc Zalo để được tư vấn về các gói hợp tác phù hợp.</p>
+    `
+  }
+};
+
+function openStory(key) {
+  const s = stories[key];
+  if (!s) return;
+  document.getElementById('story-cover-img').src = s.cover;
+  document.getElementById('story-cover-img').alt = s.headline;
+  document.getElementById('story-cat-label').textContent = s.cat;
+  document.getElementById('story-date-label').textContent = s.date;
+  document.getElementById('story-author-label').textContent = s.author;
+  document.getElementById('story-headline').textContent = s.headline;
+  document.getElementById('story-lead').textContent = s.lead;
+  document.getElementById('story-body').innerHTML = s.body;
+  openModal('story-modal');
+}
+
+function shareStory(platform) {
+  const url = window.location.href;
+  if (platform === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');
+  else if (platform === 'zalo') window.open('https://zalo.me/share?href='+encodeURIComponent(url),'_blank');
+  showToast('Đang mở trang chia sẻ... 🚀');
+}
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(()=>showToast('Đã sao chép liên kết! 🔗','📋')).catch(()=>{});
+}
+
+// ── TOAST ──
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.querySelector('.toast-icon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ── COUNTERS ──
+function animateCount(el) {
+  const target = parseInt(el.dataset.count), dur = 1800, step = target/(dur/16);
+  let cur = 0;
+  const timer = setInterval(()=>{ cur=Math.min(cur+step,target); el.textContent=Math.round(cur).toLocaleString('vi-VN'); if(cur>=target)clearInterval(timer); }, 16);
+}
+
+// ── SCROLL / FADE ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); e.target.querySelectorAll('[data-count]').forEach(animateCount); if(e.target.querySelectorAll('[data-count]').length)observer.unobserve(e.target); }
+  });
+},{threshold:.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+window.addEventListener('scroll',()=>{
+  document.getElementById('scroll-top').classList.toggle('visible',window.scrollY>400);
+  let cur='';
+  document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const visible = links.style.display==='flex';
+  Object.assign(links.style,{display:visible?'none':'flex',flexDirection:'column',position:'absolute',top:'68px',left:'0',width:'100%',background:'var(--warm-white)',padding:'1rem 5%',borderBottom:'1px solid var(--border)',zIndex:'99'});
+}
+
+// ── INIT ──
+renderTable();
+// Nếu đã có cấu hình PayOS, hiện badge
+if (payosConfig.clientId) {
+  setTimeout(()=>showToast('PayOS đã kết nối · ' + (payosConfig.testMode ? 'Sandbox' : 'Live') + ' mode 💳','💳'), 1000);
+}
+</script>
+</body>
+</html>
